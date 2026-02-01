@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Adeel ❤️</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Comic Sans MS', cursive, sans-serif; }
+    body { margin: 0; background: #fff0f5; color: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+
+    .lock { text-align: center; padding: 40px; background: #ffe6f0; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .lock input { padding: 12px; border-radius: 25px; border: 2px solid #ff4d6d; margin-top: 10px; text-align: center; font-size: 1rem; }
+    .lock h2 { color: #ff1a54; font-size: 2rem; margin-bottom: 10px; }
+
+    .container { display: none; text-align: center; padding: 30px; max-width: 500px; width: 100%; position: relative; }
+
+    .heart { width: 80px; height: 80px; background: #ff4d6d; position: relative; margin: 0 auto 15px; transform: rotate(-45deg); animation: pop 1s infinite; }
+    .heart::before, .heart::after { content: ''; width: 80px; height: 80px; background: #ff4d6d; border-radius: 50%; position: absolute; }
+    .heart::before { top: -40px; left: 0; }
+    .heart::after { left: 40px; top: 0; }
+    @keyframes pop { 0%,100%{transform: scale(1) rotate(-45deg);} 50%{transform: scale(1.2) rotate(-45deg);} }
+
+    .banner { background: linear-gradient(135deg,#ff4d6d,#ff99c8); color: white; padding: 25px; border-radius: 20px; font-size: 1.5rem; margin-bottom: 25px; min-height: 90px; display: flex; align-items: center; justify-content: center; font-weight: bold; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+
+    .question { font-size: 1.4rem; margin-bottom: 20px; color: #ff1a54; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+
+    .buttons, .extra-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 25px; }
+    button { padding: 15px 28px; font-size: 1.1rem; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; transition: all 0.2s; box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+    .yes { background: #ff1a54; color: white; }
+    .yes:hover { transform: scale(1.1); box-shadow: 0 8px 15px rgba(0,0,0,0.3); }
+    .no { background: #333; color: white; position: relative; }
+    .extra { background: #fff; border: 2px solid #ff4d6d; font-size: 1rem; color: #ff1a54; }
+    .extra:hover { background: #ffccd9; }
+
+    .float-heart { position: fixed; bottom: -20px; font-size: 25px; animation: floatUp 6s linear infinite; opacity: 0.8; }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-110vh); } }
+
+    .confetti { position: fixed; inset: 0; pointer-events: none; display: none; }
+    .confetti span { position: absolute; width: 12px; height: 12px; border-radius: 50%; animation: fall 3s linear infinite; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-content { background: #fff0f5; padding: 30px; border-radius: 25px; max-width: 500px; max-height: 80vh; overflow-y: auto; text-align: left; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    .close { text-align: right; cursor: pointer; font-weight: bold; font-size: 1.2rem; }
+    .modal-content p { font-size: 1rem; line-height: 1.5; white-space: pre-wrap; }
+
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD -->
+  <div class="lock" id="lock">
+    <h2>🔒 Enter the password</h2>
+    <p>🔑 First kiss</p>
+    <p style="font-size:0.9rem;">(hint: ddmmyy)</p>
+    <input type="text" id="password" placeholder="ddmmyy" />
+    <br><br>
+    <button onclick="unlock()">Unlock ❤️</button>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="music" loop></audio>
+
+  <div class="container" id="main">
+    <div class="heart"></div>
+    <div class="banner" id="banner"></div>
+    <div class="question">Adeel, do you love me?</div>
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES</button>
+      <button class="no" id="noBtn">NO</button>
+    </div>
+    <div class="extra-buttons">
+      <button class="extra" onclick="openModal('stress')">❤️ When you're stressed</button>
+      <button class="extra" onclick="openModal('sad')">💙 When you're sad</button>
+      <button class="extra" onclick="openModal('happy')">💛 When you're happy</button>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="close" onclick="closeModal()">✖</div>
+      <div id="modalText"></div>
+    </div>
+  </div>
+
+  <script>
+    function unlock() {
+      if (document.getElementById('password').value === '171025') {
+        document.getElementById('lock').style.display = 'none';
+        document.getElementById('main').style.display = 'block';
+
+        // Option B: prompt user to choose a file for music (local) or browser autoplay
+        const audio = document.getElementById('music');
+        audio.src = 'https://files.catbox.moe/yourmp3file.mp3'; // replace with your Catbox mp3 link
+        audio.play();
+
+        spawnHearts();
+      } else alert('Hint: ddmmyy 😉');
+    }
+
+    const messages = ['Hi Buttercups', 'I am so proud of you for working so hard', 'I LOVE YOU'];
+    let index = 0;
+    const banner = document.getElementById('banner');
+    banner.textContent = messages[0];
+    setInterval(() => { index = (index + 1) % messages.length; banner.textContent = messages[index]; }, 2500);
+
+    function sayYes() {
+      const confetti = document.getElementById('confetti');
+      confetti.style.display = 'block'; confetti.innerHTML = '';
+      const colors = ['#ff1a54','#ff99c8','#fff','#ff4d6d','#1e90ff'];
+      for (let i = 0; i < 150; i++) {
+        const c = document.createElement('span');
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration = 2 + Math.random()*2 + 's';
+        confetti.appendChild(c);
+      }
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', moveNo);
+    noBtn.addEventListener('touchstart', moveNo);
+    function moveNo() { noBtn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`; }
+
+    const texts = {
+      stress: `Breathe first okay 😭<br><br>I know life feels heavy sometimes and your head probably has a million things going on at once visa stuff, work, your future, everything. And you try to handle it all quietly like you always do.<br><br>But please remember you’re not alone in any of it. Not even for a second. You always have me.<br><br>You don’t have to act strong with me or pretend you’re fine. You can be stressed, annoyed, tired, whatever I am still right here. I’ll always listen, always support you, always have your back.<br><br>Whatever happens, we face it together. I’m your person, your safe place, your home. Always.<br><br>So don’t sit there overthinking by yourself. Come to me, talk to me, let me take care of you a little too.<br><br>I love you more than you even understand 🤍`,
+      sad: `Hey cutie ❤️<br><br>If you’re feeling low right now, I just want you to remember one thing you are not alone. Not ever.<br><br>I know you’ve said no one has your back like Hamza, and I know I can’t be him. But I promise you, I’ll always try my best to be the second best 😌 I will always stand by you, always have your back, and make sure you never feel alone here.<br><br>On your worst days, I’m still yours. Still here.🥺<br><br>I love you more than you think.`,
+      happy: `Hi my love 🤍<br><br>If you’re reading this, you’re probably smiling and that already makes my whole day. Seeing you happy genuinely makes me the happiest person ever.<br><br>I’m so proud of you, always. Every little win of yours feels like mine too. You deserve all the good things coming your way, and don’t you dare downplay it.<br><br>Just know your biggest fan is always me 😌<br><br>I love you sooo much.`
+    };
+
+    function openModal(type) { document.getElementById('modalText').innerHTML = texts[type]; document.getElementById('modal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+    function spawnHearts() {
+      setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'float-heart';
+        h.innerText = '❤️';
+        h.style.left = Math.random()*100 + 'vw';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
